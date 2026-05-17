@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Université Bazo</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Notre CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .contact-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            transition: var(--transition);
+            height: 100%;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-100), var(--secondary-100));
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: var(--primary-600);
+        }
+        
+        .contact-detail {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: #f9fafb;
+            border-radius: 0.5rem;
+        }
+        
+        .contact-detail i {
+            color: var(--primary-600);
+            margin-right: 0.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #4b5563;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-600);
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+        }
+        
+        .campus-hours {
+            background: #f9fafb;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .hours-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px dashed #e5e7eb;
+        }
+        
+        .hours-item:last-child {
+            border-bottom: none;
+        }
+        
+        .map-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .campus-location {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--primary-600);
+        }
+        
+        .social-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .social-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .faq-contact-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+        }
+        
+        .quick-reply {
+            background: var(--primary-50);
+            padding: 2rem;
+            border-radius: 1rem;
+            text-align: center;
+        }
+        
+        .contact-badge {
+            display: inline-block;
+            padding: 0.25rem 1rem;
+            background: var(--primary-600);
+            color: white;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">B</div>
+                <span class="logo-text"><span class="text-primary">UNIVERSITÉ</span> <span class="text-secondary">BAZO</span></span>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="formations.html">Formations</a></li>
+                <li><a href="admissions.html">Admissions</a></li>
+                <li><a href="vie-etudiante.html">Vie Étudiante</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Contactez-<span class="text-secondary">nous</span></h1>
+            <p>Nous sommes à votre écoute pour répondre à toutes vos questions</p>
+        </div>
+    </section>
+
+    <!-- Cartes de contact améliorées -->
+    <section class="container" style="padding: 5rem 0 2rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+            <div class="contact-card">
+                <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+                <h3>Téléphone</h3>
+                <div class="contact-detail">
+                    <p><i class="fas fa-phone"></i> <strong>Standard :</strong> 77 77 76 73</p>
+                    <p><i class="fas fa-phone"></i> <strong>Admissions :</strong> 66 03 65 90</p>
+                    <p><i class="fas fa-phone"></i> <strong>Scolarité :</strong> 72 71 88 88</p>
+                    <p><i class="fas fa-phone"></i> <strong>International :</strong> 79 30 30 33</p>
+                </div>
+                <p style="font-size: 0.875rem; color: #6b7280;"><i class="fas fa-clock"></i> Lun-Ven: 8h-17h</p>
+            </div>
+            
+            <div class="contact-card">
+                <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                <h3>Email</h3>
+                <div class="contact-detail">
+                    <p><i class="fas fa-envelope"></i> <strong>Général :</strong> contact@universitebazo.ml</p>
+                    <p><i class="fas fa-envelope"></i> <strong>Admissions :</strong> admissions@universitebazo.ml</p>
+                    <p><i class="fas fa-envelope"></i> <strong>Scolarité :</strong> scolarite@universitebazo.ml</p>
+                    <p><i class="fas fa-globe"></i> <strong>Web :</strong> www.universitebazo.ml</p>
+                </div>
+                <p style="font-size: 0.875rem; color: #6b7280;"><i class="fas fa-clock"></i> Réponse sous 24h</p>
+            </div>
+            
+            <div class="contact-card">
+                <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <h3>Adresses</h3>
+                <div class="contact-detail" style="text-align: left;">
+                    <p><i class="fas fa-map-pin text-primary"></i> <strong>Campus Zrny :</strong> Près du Stade 26 Mars</p>
+                    <p><i class="fas fa-map-pin text-primary"></i> <strong>Campus Badialan :</strong> Badialan III, Pont Richard</p>
+                    <p><i class="fas fa-map-pin text-primary"></i> <strong>Campus Sotuba :</strong> Sotuba ACI, route 3ème Pont</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carte interactive des campus -->
+    <section class="container" style="padding: 3rem 0;">
+        <h2 class="section-title text-center">Nos <span class="text-secondary">Campus</span></h2>
+        
+        <div class="map-container">
+            <!-- Carte OpenStreetMap intégrée -->
+            <iframe 
+                src="https://www.openstreetmap.org/export/embed.html?bbox=-8.0%2C12.5%2C-7.8%2C12.7&layer=mapnik&marker=12.6392%2C-7.9999" 
+                style="width: 100%; height: 100%; border: none;"
+                allowfullscreen>
+            </iframe>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+            <div class="campus-location">
+                <h4><i class="fas fa-map-marker-alt text-primary"></i> Campus Zrny</h4>
+                <p>Près du Stade 26 Mars, Bamako</p>
+                <p><i class="fas fa-phone text-primary"></i> 77 77 76 73</p>
+            </div>
+            <div class="campus-location">
+                <h4><i class="fas fa-map-marker-alt text-secondary"></i> Campus Badialan</h4>
+                <p>Badialan III, près du Pont Richard</p>
+                <p><i class="fas fa-phone text-secondary"></i> 72 71 88 88</p>
+            </div>
+            <div class="campus-location">
+                <h4><i class="fas fa-map-marker-alt text-primary"></i> Campus Sotuba</h4>
+                <p>Sotuba ACI, route du 3ème Pont</p>
+                <p><i class="fas fa-phone text-primary"></i> 79 30 30 33</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Horaires détaillés -->
+    <section style="background: #f9fafb; padding: 3rem 0;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <div class="campus-hours">
+                    <h3 style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem;">
+                        <i class="fas fa-clock text-primary"></i>
+                        Horaires d'ouverture
+                    </h3>
+                    <div class="hours-item">
+                        <span>Lundi - Jeudi</span>
+                        <span><strong>08h00 - 17h00</strong></span>
+                    </div>
+                    <div class="hours-item">
+                        <span>Vendredi</span>
+                        <span><strong>08h00 - 12h30</strong></span>
+                    </div>
+                    <div class="hours-item">
+                        <span>Samedi</span>
+                        <span><strong>09h00 - 12h00</strong></span>
+                    </div>
+                    <div class="hours-item">
+                        <span>Dimanche</span>
+                        <span><strong>Fermé</strong></span>
+                    </div>
+                    <p style="margin-top: 1rem; font-size: 0.875rem; color: #6b7280;">
+                        <i class="fas fa-info-circle text-primary"></i> Horaires administratifs
+                    </p>
+                </div>
+                
+                <div class="campus-hours">
+                    <h3 style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem;">
+                        <i class="fas fa-book text-secondary"></i>
+                        Bibliothèque
+                    </h3>
+                    <div class="hours-item">
+                        <span>Lundi - Vendredi</span>
+                        <span><strong>08h30 - 20h00</strong></span>
+                    </div>
+                    <div class="hours-item">
+                        <span>Samedi</span>
+                        <span><strong>09h00 - 17h00</strong></span>
+                    </div>
+                    <div class="hours-item">
+                        <span>Dimanche</span>
+                        <span><strong>14h00 - 18h00</strong></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulaire de contact amélioré -->
+    <section style="background: linear-gradient(135deg, #fff, #f9fafb); padding: 5rem 0;">
+        <div class="container">
+            <h2 class="section-title text-center">Envoyez-nous un <span class="text-secondary">message</span></h2>
+            <p class="section-subtitle">Remplissez ce formulaire et nous vous répondrons dans les plus brefs délais</p>
+            
+            <form id="contactForm" style="max-width: 900px; margin: 3rem auto 0; background: white; padding: 3rem; border-radius: 1rem; box-shadow: var(--shadow-lg);">
+                <!-- Type de demande -->
+                <div class="form-group">
+                    <label><i class="fas fa-question-circle text-primary"></i> Type de demande *</label>
+                    <select id="demandeType" required>
+                        <option value="">Sélectionnez le type de demande...</option>
+                        <option value="information">Demande d'information</option>
+                        <option value="admission">Question sur les admissions</option>
+                        <option value="inscription">Inscription</option>
+                        <option value="scolarite">Scolarité</option>
+                        <option value="partenariat">Partenariat</option>
+                        <option value="autre">Autre</option>
+                    </select>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                    <div class="form-group">
+                        <label><i class="fas fa-user text-primary"></i> Nom complet *</label>
+                        <input type="text" id="nom" required placeholder="Votre nom et prénom">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope text-primary"></i> Email *</label>
+                        <input type="email" id="email" required placeholder="votre@email.com">
+                    </div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                    <div class="form-group">
+                        <label><i class="fas fa-phone text-primary"></i> Téléphone</label>
+                        <input type="tel" id="telephone" placeholder="77 77 76 73">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-graduation-cap text-primary"></i> Vous êtes *</label>
+                        <select id="statut" required>
+                            <option value="">Sélectionnez...</option>
+                            <option>Futur étudiant</option>
+                            <option>Étudiant actuel</option>
+                            <option>Parent d'étudiant</option>
+                            <option>Diplômé</option>
+                            <option>Partenaire / Entreprise</option>
+                            <option>Autre</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-tag text-primary"></i> Sujet *</label>
+                    <input type="text" id="sujet" required placeholder="Sujet de votre message">
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-comment text-primary"></i> Message *</label>
+                    <textarea id="message" rows="6" required placeholder="Votre message..."></textarea>
+                </div>
+                
+                <!-- Consentement -->
+                <div class="form-group" style="display: flex; align-items: center; gap: 1rem;">
+                    <input type="checkbox" id="consent" style="width: auto;" required>
+                    <label for="consent" style="margin-bottom: 0;">J'accepte que mes données soient traitées pour répondre à ma demande</label>
+                </div>
+                
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+                        Envoyer le message <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                
+                <div id="formMessage" style="margin-top: 1rem; text-align: center; display: none;"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- FAQ Rapide -->
+    <section class="container" style="padding: 5rem 0;">
+        <h2 class="section-title text-center">Questions <span class="text-secondary">fréquentes</span></h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem;">
+            <div class="quick-reply">
+                <i class="fas fa-calendar-alt" style="font-size: 2rem; color: var(--primary-600); margin-bottom: 1rem;"></i>
+                <h3>Inscriptions</h3>
+                <p>Les inscriptions pour l'année 2024-2025 sont ouvertes jusqu'au 31 octobre.</p>
+                <a href="admissions.html" class="btn btn-primary" style="margin-top: 1rem;">Voir les admissions</a>
+            </div>
+            
+            <div class="quick-reply">
+                <i class="fas fa-file-alt" style="font-size: 2rem; color: var(--secondary-600); margin-bottom: 1rem;"></i>
+                <h3>Documents</h3>
+                <p>Retrouvez tous les documents nécessaires sur notre page Admissions.</p>
+                <a href="admissions.html#documents" class="btn btn-secondary" style="margin-top: 1rem;">Liste des documents</a>
+            </div>
+            
+            <div class="quick-reply">
+                <i class="fas fa-euro-sign" style="font-size: 2rem; color: var(--primary-600); margin-bottom: 1rem;"></i>
+                <h3>Frais</h3>
+                <p>Consultez notre grille tarifaire détaillée par formation.</p>
+                <a href="admissions.html#tarifs" class="btn btn-primary" style="margin-top: 1rem;">Voir les tarifs</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Réseaux sociaux -->
+    <section style="background: #f9fafb; padding: 3rem 0;">
+        <div class="container">
+            <h2 class="section-title text-center">Suivez-<span class="text-secondary">nous</span></h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1.5rem; margin-top: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                <div class="social-card">
+                    <div class="social-icon" style="background: #1877f2; margin: 0 auto 1rem;">
+                        <i class="fab fa-facebook-f"></i>
+                    </div>
+                    <h4>Facebook</h4>
+                    <p>@universitebazo</p>
+                </div>
+                
+                <div class="social-card">
+                    <div class="social-icon" style="background: #1da1f2;">
+                        <i class="fab fa-twitter"></i>
+                    </div>
+                    <h4>Twitter</h4>
+                    <p>@UnivBazo</p>
+                </div>
+                
+                <div class="social-card">
+                    <div class="social-icon" style="background: #0077b5;">
+                        <i class="fab fa-linkedin-in"></i>
+                    </div>
+                    <h4>LinkedIn</h4>
+                    <p>Université Bazo</p>
+                </div>
+                
+                <div class="social-card">
+                    <div class="social-icon" style="background: #ff0000;">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <h4>YouTube</h4>
+                    <p>@UniversiteBazo</p>
+                </div>
+
+                 <div class="social-card">
+                    <div class="social-icon" style="background: #ff0000;">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <h4>YouTube</h4>
+                    <p>@UniversiteBazo</p>
+                </div>
+
+                 <div class="social-card">
+                    <div class="social-icon" style="background: #ff0000;">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <h4>YouTube</h4>
+                    <p>@UniversiteBazo</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <h3>Université Bazo</h3>
+                    <p>Depuis 2008, nous formons l'élite malienne dans 4 facultés d'excellence. La culture de la performance est notre devise.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="formations.html">Formations</a></li>
+                        <li><a href="admissions.html">Admissions</a></li>
+                        <li><a href="vie-etudiante.html">Vie étudiante</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Nos Campus</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Bazo Zrny</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Bazo Badialan III</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Bazo Sotuba ACI</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 77 77 76 73</li>
+                        <li><i class="fas fa-phone"></i> 66 03 65 90</li>
+                        <li><i class="fas fa-envelope"></i> contact@universitebazo.ml</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Bamako, Mali</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Université Bazo. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        // Gestionnaire du formulaire de contact
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.innerHTML;
+            const formMessage = document.getElementById('formMessage');
+            
+            // Désactiver le bouton
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Envoi en cours...';
+            submitBtn.disabled = true;
+            
+            // Simuler l'envoi (à remplacer par un vrai fetch)
+            setTimeout(() => {
+                formMessage.style.display = 'block';
+                formMessage.innerHTML = '<div style="background: #d4edda; color: #155724; padding: 1rem; border-radius: 0.5rem;"><i class="fas fa-check-circle"></i> Message envoyé avec succès ! Nous vous répondrons dans les plus brefs délais.</div>';
+                
+                // Réactiver le bouton
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                
+                // Réinitialiser le formulaire
+                document.getElementById('contactForm').reset();
+                
+                // Faire défiler jusqu'au message
+                formMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 1500);
+        });
+        
+        // Animation au survol des cartes
+        document.querySelectorAll('.contact-card, .social-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>

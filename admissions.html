@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admissions - Université Bazo</title>
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="admissions.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="container nav-container">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">
+            <img
+              src="bazo.png"
+              alt="Université Bazo"
+              style="width: 100%; height: 100%; object-fit: cover"
+            />
+          </div>
+          <span class="logo-text"
+            ><span class="text-primary">UNIVERSITÉ</span>
+            <span class="text-secondary">BAZO</span></span
+          >
+        </a>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <i class="fas fa-bars"></i>
+        </button>
+
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="formations.html">Formations</a></li>
+          <li><a href="admissions.html" class="active">Admissions</a></li>
+          <li><a href="vie-etudiante.html">Vie Étudiante</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="container">
+        <h1>Admissions <span class="text-secondary">2024-2025</span></h1>
+        <p>Votre passerelle vers l'excellence académique à l'Université Bazo</p>
+      </div>
+    </section>
+
+    <!-- Stats rapides -->
+    <section class="stats-rapid-container">
+      <div class="container">
+        <div class="stats-rapid-grid">
+          <div class="stat-rapid-item">
+            <div class="stat-rapid-number primary">1000+</div>
+            <div>Étudiants par an</div>
+          </div>
+          <div class="stat-rapid-item">
+            <div class="stat-rapid-number secondary">50+</div>
+            <div>Filières</div>
+          </div>
+          <div class="stat-rapid-item">
+            <div class="stat-rapid-number primary">3</div>
+            <div>Campus</div>
+          </div>
+          <div class="stat-rapid-item">
+            <div class="stat-rapid-number secondary">2008</div>
+            <div>Année de création</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Processus d'admission en étapes -->
+    <section class="process-section">
+      <div class="container">
+        <h2 class="section-title text-center">
+          Processus <span class="text-secondary">d'admission</span>
+        </h2>
+        <p class="section-subtitle">
+          4 étapes simples pour intégrer l'Université Bazo
+        </p>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-number">1</div>
+            <h3>Choix de la formation</h3>
+            <p>
+              Consultez notre offre de formation et choisissez la filière qui
+              correspond à votre projet
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">2</div>
+            <h3>Constitution du dossier</h3>
+            <p>
+              Rassemblez tous les documents requis selon votre niveau d'étude
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">3</div>
+            <h3>Dépôt et paiement</h3>
+            <p>
+              Déposez votre dossier dans l'un de nos campus et effectuez le
+              paiement de la 1ère tranche
+            </p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">4</div>
+            <h3>Confirmation</h3>
+            <p>
+              Recevez votre attestation d'inscription et commencez votre
+              parcours
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conditions d'admission par niveau -->
+    <section class="conditions-section">
+      <div class="container">
+        <h2 class="section-title text-center">
+          Conditions <span class="text-secondary">d'admission</span>
+        </h2>
+
+        <div class="conditions-grid">
+          <div class="condition-card">
+            <h4><i class="fas fa-graduation-cap"></i> BT / DUT</h4>
+            <ul>
+              <li>✓ Baccalauréat ou équivalent</li>
+              <li>✓ Série selon la filière choisie</li>
+              <li>✓ Étude de dossier</li>
+            </ul>
+          </div>
+
+          <div class="condition-card">
+            <h4><i class="fas fa-university"></i> Licence</h4>
+            <ul>
+              <li>✓ Bac + 2 ou équivalent</li>
+              <li>✓ DUT, BT, ou années validées</li>
+              <li>✓ Entretien de motivation</li>
+            </ul>
+          </div>
+
+          <div class="condition-card">
+            <h4><i class="fas fa-user-graduate"></i> Master</h4>
+            <ul>
+              <li>✓ Licence ou équivalent</li>
+              <li>✓ Dossier académique solide</li>
+              <li>✓ Entretien obligatoire</li>
+            </ul>
+          </div>
+
+          <div class="condition-card">
+            <h4><i class="fas fa-certificate"></i> Formation certifiante</h4>
+            <ul>
+              <li>✓ Niveau Bac minimum</li>
+              <li>✓ Expérience professionnelle</li>
+              <li>✓ Ouvert aux professionnels</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Informations importantes -->
+    <section class="info-section">
+      <div class="container">
+        <div class="info-important">
+          <h3>
+            <i class="fas fa-info-circle text-primary"></i>
+            Informations importantes sur les frais
+          </h3>
+          <ul>
+            <li>
+              <i class="fas fa-check-circle text-primary"></i> Le montant payé
+              est validé pour une année universitaire
+            </li>
+            <li>
+              <i class="fas fa-check-circle text-primary"></i> Première tranche
+              obligatoire pour l'inscription
+            </li>
+            <li>
+              <i class="fas fa-check-circle text-primary"></i>
+              <span class="reduction-badge">10% de réduction</span> pour tout
+              paiement intégral de la scolarité
+            </li>
+            <li>
+              <i class="fas fa-check-circle text-primary"></i> Toute somme
+              encaissée n'est plus remboursable
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Calendrier des paiements -->
+    <section class="calendar-section">
+      <div class="container">
+        <h2 class="section-title text-center">
+          Calendrier <span class="text-secondary">des paiements</span>
+        </h2>
+
+        <div class="calendar-card">
+          <div class="calendar-grid">
+            <div class="calendar-col">
+              <h3>📅 Toutes les classes SAUF Master</h3>
+              <div class="deadline-item">
+                <span class="deadline-date">1ère tranche</span>
+                <span>01 octobre</span>
+              </div>
+              <div class="deadline-item">
+                <span class="deadline-date">2ème tranche</span>
+                <span>10 décembre</span>
+              </div>
+              <div class="deadline-item">
+                <span class="deadline-date">3ème tranche</span>
+                <span>10 mars</span>
+              </div>
+            </div>
+
+            <div class="calendar-col">
+              <h3>📅 Classes de Master</h3>
+              <div class="deadline-item">
+                <span class="deadline-date">1ère tranche</span>
+                <span>10 janvier</span>
+              </div>
+              <div class="deadline-item">
+                <span class="deadline-date">2ème tranche</span>
+                <span>10 avril</span>
+              </div>
+              <div class="deadline-item">
+                <span class="deadline-date">3ème tranche</span>
+                <span>10 juillet</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tableau des tarifs -->
+    <section class="tarifs-section">
+      <div class="container">
+        <h2 class="section-title text-center">
+          Tarifs <span class="text-secondary">2024-2025</span>
+        </h2>
+        <p class="tarifs-subtitle">
+          Tous les montants sont en Francs CFA (FCFA)
+        </p>
+
+        <!-- Formations courtes -->
+        <div class="tarif-category">
+          <h3>📘 Formations courtes et professionnelles</h3>
+          <table class="tarif-table">
+            <thead>
+              <tr>
+                <th>Diplôme / Niveau</th>
+                <th>Scolarité annuelle</th>
+                <th>1ère tranche</th>
+                <th>2ème tranche</th>
+                <th>3ème tranche</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>Formation qualifiante</strong>
+                  <span class="badge badge-primary">Attestation</span>
+                </td>
+                <td>180 000 FCFA</td>
+                <td>80 000</td>
+                <td>50 000</td>
+                <td>50 000</td>
+              </tr>
+              <tr>
+                <td><strong>Aide-soignant / Matrone</strong></td>
+                <td>280 000 FCFA</td>
+                <td>130 000</td>
+                <td>100 000</td>
+                <td>50 000</td>
+              </tr>
+              <tr>
+                <td><strong>CAP</strong> (Transit - Douanes)</td>
+                <td>250 000 FCFA</td>
+                <td>150 000</td>
+                <td>50 000</td>
+                <td>50 000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- BT et DUT -->
+        <div class="tarif-category">
+          <h3>📗 Brevet de Technicien (BT) et DUT</h3>
+          <table class="tarif-table">
+            <thead>
+              <tr>
+                <th>Diplôme / Niveau</th>
+                <th>Scolarité annuelle</th>
+                <th>1ère tranche</th>
+                <th>2ème tranche</th>
+                <th>3ème tranche</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>BT</strong> (SP, SNI, TLP) - BT1</td>
+                <td>400 000 FCFA</td>
+                <td>200 000</td>
+                <td>100 000</td>
+                <td>100 000</td>
+              </tr>
+              <tr>
+                <td><strong>BT</strong> (SP, SNI, TLP) - BT2</td>
+                <td>425 000 FCFA</td>
+                <td>225 000</td>
+                <td>100 000</td>
+                <td>100 000</td>
+              </tr>
+              <tr>
+                <td><strong>BT</strong> (SP, SNI, TLP) - BT3</td>
+                <td>450 000 FCFA</td>
+                <td>250 000</td>
+                <td>100 000</td>
+                <td>100 000</td>
+              </tr>
+              <tr>
+                <td><strong>DUT</strong> - DUT1</td>
+                <td>700 000 FCFA</td>
+                <td>300 000</td>
+                <td>200 000</td>
+                <td>200 000</td>
+              </tr>
+              <tr>
+                <td><strong>DUT</strong> - DUT2</td>
+                <td>750 000 FCFA</td>
+                <td>350 000</td>
+                <td>200 000</td>
+                <td>200 000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Licence -->
+        <div class="tarif-category">
+          <h3>📕 Licence</h3>
+          <table class="tarif-table">
+            <thead>
+              <tr>
+                <th>Diplôme / Niveau</th>
+                <th>Scolarité annuelle</th>
+                <th>1ère tranche</th>
+                <th>2ème tranche</th>
+                <th>3ème tranche</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Licence Santé</strong> (IDE, SF, BM) - L1</td>
+                <td>500 000 FCFA</td>
+                <td>300 000</td>
+                <td>100 000</td>
+                <td>100 000</td>
+              </tr>
+              <tr>
+                <td><strong>Licence Santé</strong> (IDE, SF, BM) - L2</td>
+                <td>525 000 FCFA</td>
+                <td>325 000</td>
+                <td>100 000</td>
+                <td>100 000</td>
+              </tr>
+              <tr>
+                <td><strong>Licence Santé</strong> (IDE, SF, BM) - L3</td>
+                <td>550 000 FCFA</td>
+                <td>350 000</td>
+                <td>100 000</td>
+                <td>100 000</td>
+              </tr>
+              <tr>
+                <td><strong>Licence autres facultés</strong> - L1</td>
+                <td>700 000 FCFA</td>
+                <td>300 000</td>
+                <td>200 000</td>
+                <td>200 000</td>
+              </tr>
+              <tr>
+                <td><strong>Licence autres facultés</strong> - L2</td>
+                <td>750 000 FCFA</td>
+                <td>350 000</td>
+                <td>200 000</td>
+                <td>200 000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Master -->
+        <div class="tarif-category">
+          <h3>📙 Master</h3>
+          <table class="tarif-table">
+            <thead>
+              <tr>
+                <th>Diplôme / Niveau</th>
+                <th>Scolarité annuelle</th>
+                <th>1ère tranche</th>
+                <th>2ème tranche</th>
+                <th>3ème tranche</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Master 1</strong> (Toutes filières)</td>
+                <td>825 000 FCFA</td>
+                <td>425 000</td>
+                <td>200 000</td>
+                <td>200 000</td>
+              </tr>
+              <tr>
+                <td><strong>Master 2</strong> (Toutes filières)</td>
+                <td>1 080 000 FCFA</td>
+                <td>580 000</td>
+                <td>250 000</td>
+                <td>250 000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tarif-note">
+          <p>
+            <i class="fas fa-info-circle text-primary"></i>
+            <strong>Note :</strong> Les frais indiqués sont pour l'année
+            académique 2024-2025. Les réductions de 10% s'appliquent uniquement
+            pour les paiements intégrals effectués avant le début des cours.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Documents à fournir -->
+    <section class="documents-section">
+      <div class="container">
+        <h2 class="section-title text-center">
+          Documents <span class="text-secondary">à fournir</span>
+        </h2>
+        <p class="section-subtitle">
+          Préparez votre dossier d'inscription avec tous ces documents
+        </p>
+
+        <div class="documents-grid">
+          <div class="documents-col">
+            <h3>📋 Pour tous les niveaux</h3>
+            <ul class="document-list">
+              <li>
+                <i class="fas fa-file-pdf"></i> 01 Extrait d'acte de naissance
+                (original ou copie légalisée)
+              </li>
+              <li>
+                <i class="fas fa-camera"></i> 04 Photos d'identité récentes
+                (4x4, fond blanc)
+              </li>
+              <li>
+                <i class="fas fa-file-pdf"></i> 01 Copie légalisée du dernier
+                diplôme obtenu
+              </li>
+              <li>
+                <i class="fas fa-file-alt"></i> 01 Relevé de notes des 2
+                dernières années
+              </li>
+              <li>
+                <i class="fas fa-id-card"></i> 01 Photocopie de la pièce
+                d'identité
+              </li>
+            </ul>
+          </div>
+
+          <div class="documents-col">
+            <h3>🔄 Cas particuliers</h3>
+            <ul class="document-list">
+              <li>
+                <i class="fas fa-exchange-alt"></i> 01 Certificat de transfert
+                (en cas de transfert d'établissement)
+              </li>
+              <li>
+                <i class="fas fa-briefcase"></i> Attestation de travail (pour
+                formation continue)
+              </li>
+              <li>
+                <i class="fas fa-heart"></i> Certificat médical (pour filières
+                santé)
+              </li>
+              <li>
+                <i class="fas fa-passport"></i> Passeport (pour étudiants
+                étrangers)
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- <div class="download-box">
+                <i class="fas fa-download download-icon"></i>
+                <h3>Téléchargez la liste des documents</h3>
+                <p>Imprimez cette liste pour ne rien oublier</p>
+                <a href="../download/fiche_de_renseignement_bazo.pdf" class="btn btn-primary">Télécharger la checklist (PDF)</a>
+            </div> -->
+
+        <div class="download-box">
+          <i class="fas fa-download download-icon"></i>
+          <h3>Téléchargez la fiche de renseignement</h3>
+          <p>Remplissez cette fiche pour votre dossier d'inscription</p>
+          <a href="#" onclick="downloadPDF(event)" class="btn btn-primary">
+            <i class="fas fa-file-pdf"></i> Télécharger la fiche (PDF)
+          </a>
+        </div>
+
+        <script>
+          function downloadPDF(event) {
+            event.preventDefault();
+
+            // Optionnel : Compter le téléchargement (analytics)
+            console.log("Téléchargement de la fiche de renseignement");
+
+            // Créer un lien temporaire
+            const link = document.createElement("a");
+            link.href = "fiche_de_renseignement_bazo.pdf";
+            link.download = "fiche_renseignement_bazo.pdf";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            // Optionnel : Afficher un message de confirmation
+            alert(
+              "Téléchargement lancé ! Vérifiez votre dossier de téléchargements.",
+            );
+          }
+        </script>
+      </div>
+    </section>
+
+    <!-- Aide financière -->
+    <section class="aide-section">
+      <div class="container">
+        <h2 class="section-title text-center">
+          Aide <span class="text-secondary">financière</span>
+        </h2>
+
+        <div class="aide-grid">
+          <div class="aide-card">
+            <div class="aide-icon"><i class="fas fa-tag"></i></div>
+            <h3>Paiement intégral</h3>
+            <p class="aide-number">10%</p>
+            <p>de réduction pour tout paiement intégral de la scolarité</p>
+          </div>
+
+          <div class="aide-card">
+            <div class="aide-icon"><i class="fas fa-calendar-alt"></i></div>
+            <h3>Échelonnement</h3>
+            <p>Paiement possible en 3 tranches sans frais supplémentaires</p>
+            <p class="aide-badge">3 échéances dans l'année</p>
+          </div>
+
+          <div class="aide-card">
+            <div class="aide-icon"><i class="fas fa-gift"></i></div>
+            <h3>Bourses au mérite</h3>
+            <p>Des bourses disponibles pour les meilleurs étudiants</p>
+            <p class="aide-italic">Sur dossier</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Admissions -->
+    <section class="faq-section">
+      <div class="container">
+        <h2 class="section-title text-center">
+          Questions <span class="text-secondary">fréquentes</span>
+        </h2>
+
+        <div class="faq-container">
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span>📌 Puis-je m'inscrire en cours d'année ?</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>
+                Les inscriptions sont principalement ouvertes en début d'année
+                universitaire (septembre-octobre). Cependant, certaines
+                formations certifiantes peuvent accepter des inscriptions en
+                cours d'année sous conditions. Contactez le service des
+                admissions pour plus d'informations.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span>📌 Quels sont les modes de paiement acceptés ?</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>
+                Nous acceptons les paiements en espèces, par virement bancaire,
+                Orange Money, et Wave. Les coordonnées bancaires vous seront
+                fournies lors de votre inscription.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span>📌 Y a-t-il des frais de dossier ?</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>
+                Non, l'Université Bazo ne facture pas de frais de dossier. Seuls
+                les frais de scolarité sont à payer selon l'échéancier choisi.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span
+                >📌 Comment se passe l'inscription pour les étudiants étrangers
+                ?</span
+              >
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>
+                Les étudiants étrangers doivent fournir des documents
+                supplémentaires : passeport en cours de validité, visa étudiant,
+                attestation de logement, et traduction officielle des diplômes.
+                Un accompagnement spécifique est proposé par notre service des
+                relations internationales.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-question" onclick="toggleFaq(this)">
+              <span>📌 Puis-je bénéficier d'une réduction familiale ?</span>
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+              <p>
+                Oui, une réduction de 5% est accordée aux fratries (2 membres
+                d'une même famille inscrits simultanément). Contactez notre
+                service financier pour plus de détails.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact admission -->
+    <section class="contact-admission">
+      <div class="container">
+        <h2>Besoin d'aide pour votre inscription ?</h2>
+        <p>Notre équipe est à votre disposition pour vous accompagner</p>
+
+        <div class="contact-buttons">
+          <a href="tel:+22377777673" class="btn btn-primary">
+            <i class="fas fa-phone"></i> 77 77 76 73
+          </a>
+          <a
+            href="mailto:admissions@universitebazo.ml"
+            class="btn btn-secondary"
+          >
+            <i class="fas fa-envelope"></i> admissions@universitebazo.ml
+          </a>
+          <a href="contact.html" class="btn btn-outline">
+            <i class="fas fa-comment"></i> Formulaire de contact
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-info">
+            <h3>Université Bazo</h3>
+            <p>
+              Depuis 2008, nous formons l'élite malienne dans 4 facultés
+              d'excellence. La culture de la performance est notre devise.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+
+          <div class="footer-links">
+            <h4>Liens rapides</h4>
+            <ul>
+              <li><a href="formations.html">Formations</a></li>
+              <li><a href="admissions.html">Admissions</a></li>
+              <li><a href="vie-etudiante.html">Vie étudiante</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-links">
+            <h4>Nos Campus</h4>
+            <ul>
+              <li>
+                <i class="fas fa-map-marker-alt"></i> Bazo Zrny (Stade 26 Mars)
+              </li>
+              <li><i class="fas fa-map-marker-alt"></i> Bazo Badialan III</li>
+              <li><i class="fas fa-map-marker-alt"></i> Bazo Sotuba ACI</li>
+            </ul>
+          </div>
+
+          <div class="footer-contact">
+            <h4>Contact</h4>
+            <ul>
+              <li><i class="fas fa-phone"></i> 77 77 76 73</li>
+              <li><i class="fas fa-phone"></i> 66 03 65 90</li>
+              <li><i class="fas fa-envelope"></i> contact@universitebazo.ml</li>
+              <li><i class="fas fa-map-marker-alt"></i> Bamako, Mali</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            &copy; 2026 Université Bazo. Tous droits réservés. | Conçu avec
+            <i class="fas fa-heart" style="color: var(--secondary-500)"></i> au
+            Mali
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="../js/admissions.js"></script>
+  </body>
+</html>

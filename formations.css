@@ -1,0 +1,336 @@
+/* Importer le CSS global d'abord */
+@import url('index.css');
+
+/* Styles spécifiques à la page formations */
+
+.text-gold {
+    color: #ffd700;
+}
+
+/* Page Header */
+.page-header {
+    background: linear-gradient(135deg, var(--primary-600), var(--secondary-600));
+    color: white;
+    padding: 160px 0 80px;
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.page-header p {
+    font-size: 1.25rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Stats mini section */
+.stats-mini-container {
+    margin-top: -50px;
+    margin-bottom: 2rem;
+}
+
+.stats-mini {
+    background: white;
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: var(--shadow-lg);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.5rem;
+    text-align: center;
+}
+
+.stat-mini-item {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.stat-mini-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-600);
+    margin-bottom: 0.5rem;
+}
+
+/* Faculty Tabs */
+.faculty-tab {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin: 3rem 0;
+}
+
+.tab-btn {
+    padding: 1rem 2rem;
+    border: none;
+    background: white;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+    border: 2px solid transparent;
+}
+
+.tab-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.tab-btn.active {
+    background: var(--primary-600);
+    color: white;
+    border-color: var(--primary-700);
+}
+
+/* Faculty Sections */
+.faculty-section {
+    display: none;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.faculty-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+/* Info Box */
+.info-box {
+    background: linear-gradient(135deg, var(--primary-50), var(--secondary-50));
+    padding: 2rem;
+    border-radius: 1rem;
+    margin: 3rem 0;
+    border-left: 4px solid var(--primary-600);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.info-icon {
+    font-size: 2rem;
+    color: var(--primary-600);
+}
+
+.info-box p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* Diplome Grid */
+.diplome-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.diplome-card {
+    background: white;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+    border: 1px solid #e5e7eb;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.diplome-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-xl);
+}
+
+.diplome-header {
+    background: linear-gradient(135deg, var(--primary-600), var(--secondary-600));
+    color: white;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.diplome-header h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.diplome-header p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.diplome-body {
+    padding: 1.5rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.diplome-body ul {
+    list-style: none;
+    padding: 0;
+    flex: 1;
+}
+
+.diplome-body li {
+    padding: 0.75rem 0;
+    border-bottom: 1px dashed #e5e7eb;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.diplome-body li:last-child {
+    border-bottom: none;
+}
+
+.diplome-body li i {
+    color: var(--primary-600);
+    font-size: 0.875rem;
+}
+
+.duration-badge-container {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+.duration-badge {
+    background: var(--primary-100);
+    color: var(--primary-800);
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+/* Certifications Section */
+.certifications-section {
+    background: #f9fafb;
+    padding: 5rem 0;
+    margin-top: 3rem;
+}
+
+.certifications-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+}
+
+.cert-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+}
+
+.cert-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-xl);
+}
+
+.cert-icon {
+    font-size: 2rem;
+    color: var(--primary-600);
+    margin-bottom: 1rem;
+}
+
+.cert-card h3 {
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+}
+
+.cert-card ul {
+    list-style: none;
+    padding: 0;
+}
+
+.cert-card li {
+    padding: 0.5rem 0;
+    color: #4b5563;
+    font-size: 0.9rem;
+}
+
+/* Comparison Table */
+.comparison-section {
+    padding: 5rem 0;
+}
+
+.comparison-table {
+    overflow-x: auto;
+    margin: 2rem 0;
+}
+
+.comparison-table table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.comparison-table th {
+    background: var(--primary-600);
+    color: white;
+    padding: 1rem;
+    text-align: left;
+}
+
+.comparison-table td {
+    padding: 1rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.comparison-table tr:hover {
+    background: #f9fafb;
+}
+
+.comparison-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .page-header h1 {
+        font-size: 2.5rem;
+    }
+    
+    .info-box {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .tab-btn {
+        padding: 0.75rem 1.5rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-mini {
+        grid-template-columns: 1fr;
+    }
+    
+    .diplome-grid {
+        grid-template-columns: 1fr;
+    }
+}

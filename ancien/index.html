@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Université Bazo - La culture de la performance</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Notre CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* Styles supplémentaires pour l'accueil */
+        .values-section {
+            padding: 5rem 0;
+            background: white;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .value-card {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #fff, #f9fafb);
+            border-radius: 1rem;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            border: 1px solid #e5e7eb;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary-200);
+        }
+        
+        .value-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-100), var(--secondary-100));
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: var(--primary-600);
+        }
+        
+        .partners-section {
+            padding: 4rem 0;
+            background: #f9fafb;
+        }
+        
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+        
+        .partner-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        
+        .partner-item:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .news-section {
+            padding: 5rem 0;
+            background: white;
+        }
+        
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .news-card {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .news-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .news-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .news-card:hover .news-image img {
+            transform: scale(1.1);
+        }
+        
+        .news-content {
+            padding: 1.5rem;
+        }
+        
+        .news-date {
+            color: var(--primary-600);
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        
+        .testimonials-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, var(--primary-50), var(--secondary-50));
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            margin: 1rem;
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            font-size: 4rem;
+            color: var(--primary-200);
+            font-family: serif;
+            opacity: 0.5;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-600), var(--secondary-600));
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .cta-section {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, var(--primary-600), var(--secondary-600));
+            color: white;
+            text-align: center;
+        }
+        
+        .cta-title {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn-outline-light {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .btn-outline-light:hover {
+            background: white;
+            color: var(--primary-600);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <img src="images/bazo.png" alt="Université Bazo" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <span class="logo-text"><span class="text-primary">UNIVERSITÉ</span> <span class="text-secondary">BAZO</span></span>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" class="active">Accueil</a></li>
+                <li><a href="formations.html">Formations</a></li>
+                <li><a href="admissions.html">Admissions</a></li>
+                <li><a href="vie-etudiante.html">Vie Étudiante</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background">
+            <img src="images/campus.jpg" alt="Campus Université Bazo">
+            <div class="hero-overlay"></div>
+        </div>
+        
+        <div class="container hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-map-marker-alt"></i> Bamako, Mali · Excellence depuis 2008
+            </div>
+            <h1 class="hero-title">
+                <span class="text-primary">UNIVERSITÉ</span><br>
+                <span class="text-secondary">BAZO</span>
+            </h1>
+            <p class="hero-subtitle">La culture de la performance</p>
+            <p class="hero-description">
+                Depuis 2008, nous formons l'élite malienne dans 4 facultés d'excellence
+            </p>
+            <div class="hero-buttons">
+                <a href="formations.html" class="btn btn-primary">
+                    Nos formations <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="contact.html" class="btn btn-secondary">
+                    Nous contacter
+                </a>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <div class="mouse"></div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon stat-icon-primary">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Années d'expérience</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon stat-icon-secondary">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">Facultés</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon stat-icon-primary">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Enseignants docteurs</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon stat-icon-secondary">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Campus à Bamako</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Valeurs -->
+    <section class="values-section">
+        <div class="container">
+            <h2 class="section-title text-center">Nos <span class="text-secondary">Valeurs</span></h2>
+            <p class="section-subtitle">Les principes qui guident notre mission éducative</p>
+            
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-star"></i></div>
+                    <h3>Excellence</h3>
+                    <p>La recherche constante de la qualité dans nos formations et notre accompagnement</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-handshake"></i></div>
+                    <h3>Intégrité</h3>
+                    <p>Des valeurs éthiques fortes dans notre enseignement et nos relations</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-lightbulb"></i></div>
+                    <h3>Innovation</h3>
+                    <p>Des méthodes pédagogiques modernes et adaptées aux défis de demain</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon"><i class="fas fa-globe-africa"></i></div>
+                    <h3>Ouverture</h3>
+                    <p>Une vision internationale et ancrée dans les réalités africaines</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mot du fondateur amélioré -->
+    <section class="founder">
+        <div class="container">
+            <div class="founder-grid">
+                <div class="founder-content">
+                    <h2 class="section-title">Mot du <span class="text-secondary">Fondateur</span></h2>
+                    <div class="quote-mark">"</div>
+                    <p class="founder-quote">
+                        N'est-il pas vrai que le progrès des nations repose essentiellement sur la science ?
+                    </p>
+                    <p class="founder-text">
+                        La science est sans nul doute le vecteur de développement incontournable d'une nation. 
+                        Parce que nous incarnons cette philosophie, nous avons décidé de prendre part au concert 
+                        du développement de nos États. L'université BAZO a donc été créée en 2008 par le besoin 
+                        incessant de soutenir l'industrie du savoir.
+                    </p>
+                    <p class="founder-text" style="margin-top: 1rem;">
+                        Aujourd'hui, nous sommes fiers de voir nos diplômés contribuer activement au développement 
+                        du Mali et de l'Afrique, portant haut les valeurs de travail, de rigueur et de réussite.
+                    </p>
+                    <div class="founder-signature">
+                        <div class="signature-avatar">
+                            <img src="images/fondateur.jpg" alt="Fondateur" style="width: 100%; height: 100%; object-fit: cover; border-radius: 9999px;">
+                        </div>
+                        <div>
+                            <p class="signature-name">Pr. Mamadou Diallo</p>
+                            <p class="signature-title">Fondateur, Université Bazo</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="founder-image">
+                    <img src="images/fondateur-grand.jpg" alt="Professeur Mamadou Diallo, Fondateur">
+                    <div class="decor-1"></div>
+                    <div class="decor-2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formations améliorées -->
+    <section class="formations">
+        <div class="container">
+            <h2 class="section-title text-center">Nos <span class="text-secondary">Formations</span></h2>
+            <p class="section-subtitle">
+                Des formations diplômantes et certifiantes dans 4 facultés pour répondre à tous vos besoins
+            </p>
+            
+            <div class="formations-grid">
+                <!-- Santé -->
+                <div class="formation-card">
+                    <div class="card-image">
+                        <img src="images/sante.jpg" alt="Faculté des Sciences de la Santé">
+                        <div class="card-overlay card-overlay-primary"></div>
+                        <div class="card-icon">🏥</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Sciences de la Santé</h3>
+                        <p>Formations médicales et paramédicales de pointe</p>
+                        <ul class="program-list">
+                            <li>Médecine & Pharmacie</li>
+                            <li>Infirmerie & Sage-femme</li>
+                            <li>Santé publique & Humanitaire</li>
+                        </ul>
+                        <a href="formations.html#sante" class="card-link">
+                            Voir les programmes <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Économie -->
+                <div class="formation-card">
+                    <div class="card-image">
+                        <img src="images/economie.jpg" alt="Faculté des Sciences Économiques">
+                        <div class="card-overlay card-overlay-secondary"></div>
+                        <div class="card-icon">💼</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Économie & Gestion</h3>
+                        <p>Management, finance, commerce et entrepreneuriat</p>
+                        <ul class="program-list">
+                            <li>Comptabilité & Finance</li>
+                            <li>Marketing & Commerce</li>
+                            <li>Ressources Humaines</li>
+                        </ul>
+                        <a href="formations.html#economie" class="card-link">
+                            Voir les programmes <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Juridique -->
+                <div class="formation-card">
+                    <div class="card-image">
+                        <img src="images/juridique.jpg" alt="Faculté de Droit">
+                        <div class="card-overlay card-overlay-primary"></div>
+                        <div class="card-icon">⚖️</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Juridique & Politique</h3>
+                        <p>Droit, relations internationales et sciences politiques</p>
+                        <ul class="program-list">
+                            <li>Droit privé & public</li>
+                            <li>Relations internationales</li>
+                            <li>Sciences politiques</li>
+                        </ul>
+                        <a href="formations.html#juridique" class="card-link">
+                            Voir les programmes <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Environnement -->
+                <div class="formation-card">
+                    <div class="card-image">
+                        <img src="images/environnement.jpg" alt="Faculté des Sciences Environnementales">
+                        <div class="card-overlay card-overlay-secondary"></div>
+                        <div class="card-icon">🌍</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>Environnement & Technique</h3>
+                        <p>Développement durable, génie civil et technologies</p>
+                        <ul class="program-list">
+                            <li>Génie civil & Informatique</li>
+                            <li>Énergies renouvelables</li>
+                            <li>Environnement & DD</li>
+                        </ul>
+                        <a href="formations.html#environnement" class="card-link">
+                            Voir les programmes <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <a href="formations.html" class="btn btn-primary btn-lg">
+                    Toutes nos formations <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Actualités -->
+    <section class="news-section">
+        <div class="container">
+            <h2 class="section-title text-center">Actualités & <span class="text-secondary">Événements</span></h2>
+            
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="images/evenement1.jpg" alt="Journée portes ouvertes">
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date"><i class="far fa-calendar"></i> 15 Mars 2024</span>
+                        <h3>Journée Portes Ouvertes</h3>
+                        <p>Venez découvrir nos campus, rencontrer nos enseignants et échanger avec nos étudiants.</p>
+                        <a href="#" class="card-link">En savoir plus <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="images/evenement2.jpg" alt="Conférence santé">
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date"><i class="far fa-calendar"></i> 20 Mars 2024</span>
+                        <h3>Conférence sur la Santé</h3>
+                        <p>Les défis de la santé en Afrique : innovations et perspectives.</p>
+                        <a href="#" class="card-link">En savoir plus <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="images/evenement3.jpg" alt="Forum des métiers">
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date"><i class="far fa-calendar"></i> 5 Avril 2024</span>
+                        <h3>Forum des Métiers</h3>
+                        <p>Rencontrez nos partenaires et entreprises, préparez votre insertion professionnelle.</p>
+                        <a href="#" class="card-link">En savoir plus <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Témoignages -->
+    <section class="testimonials-section">
+        <div class="container">
+            <h2 class="section-title text-center">Ce qu'ils disent <span class="text-secondary">de nous</span></h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem;">
+                <div class="testimonial-card">
+                    <p>"L'Université Bazo m'a offert une formation de qualité qui m'a permis d'intégrer rapidement le marché du travail. Les enseignants sont compétents et disponibles."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">A</div>
+                        <div>
+                            <strong>Aminata Diallo</strong>
+                            <p>Diplômée 2023, Santé Publique</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p>"Grâce à l'accompagnement de l'université et au club entrepreneuriat, j'ai pu lancer ma startup pendant mes études. Une expérience unique !"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">M</div>
+                        <div>
+                            <strong>Moussa Traoré</strong>
+                            <p>Étudiant Master 2, Gestion</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p>"Les infrastructures modernes et la diversité des activités parascolaires font de l'Université Bazo un cadre idéal pour étudier et s'épanouir."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">F</div>
+                        <div>
+                            <strong>Fatoumata Keïta</strong>
+                            <p>Étudiante Licence 3, Droit</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partenaires -->
+    <section class="partners-section">
+        <div class="container">
+            <h2 class="section-title text-center">Nos <span class="text-secondary">Partenaires</span></h2>
+            
+            <div class="partners-grid">
+                <div class="partner-item">
+                    <img src="images/partenaire1.png" alt="Partenaire 1" style="max-width: 100px;">
+                </div>
+                <div class="partner-item">
+                    <img src="images/partenaire2.png" alt="Partenaire 2" style="max-width: 100px;">
+                </div>
+                <div class="partner-item">
+                    <img src="images/partenaire3.png" alt="Partenaire 3" style="max-width: 100px;">
+                </div>
+                <div class="partner-item">
+                    <img src="images/partenaire4.png" alt="Partenaire 4" style="max-width: 100px;">
+                </div>
+                <div class="partner-item">
+                    <img src="images/partenaire5.png" alt="Partenaire 5" style="max-width: 100px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appel à l'action -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="cta-title">Prêt à rejoindre l'élite ?</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem;">Inscrivez-vous dès maintenant pour l'année académique 2024-2025</p>
+            <div class="cta-buttons">
+                <a href="admissions.html" class="btn btn-primary btn-lg">S'inscrire maintenant</a>
+                <a href="contact.html" class="btn btn-outline-light btn-lg">Nous contacter</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <h3>Université Bazo</h3>
+                    <p>Depuis 2008, nous formons l'élite malienne dans 4 facultés d'excellence. La culture de la performance est notre devise.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="formations.html">Formations</a></li>
+                        <li><a href="admissions.html">Admissions</a></li>
+                        <li><a href="vie-etudiante.html">Vie étudiante</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Nos Campus</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Bazo Zrny (Stade 26 Mars)</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Bazo Badialan III</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Bazo Sotuba ACI</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 77 77 76 73</li>
+                        <li><i class="fas fa-phone"></i> 66 03 65 90</li>
+                        <li><i class="fas fa-envelope"></i> contact@universitebazo.ml</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Bamako, Mali</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Université Bazo. Tous droits réservés. | Conçu avec <i class="fas fa-heart" style="color: var(--secondary-500);"></i> au Mali</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vie Étudiante - Université Bazo</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Notre CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .campus-card {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            height: 100%;
+        }
+        
+        .campus-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .campus-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .campus-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+        }
+        
+        .campus-name {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .club-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .club-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            border: 1px solid #e5e7eb;
+        }
+        
+        .club-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-200);
+        }
+        
+        .club-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-100), var(--secondary-100));
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            color: var(--primary-600);
+        }
+        
+        .event-card {
+            display: flex;
+            gap: 1.5rem;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        
+        .event-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateX(5px);
+        }
+        
+        .event-date {
+            min-width: 80px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-600), var(--secondary-600));
+            color: white;
+            padding: 1rem;
+            border-radius: 0.5rem;
+        }
+        
+        .event-date .day {
+            font-size: 1.5rem;
+            font-weight: bold;
+            line-height: 1;
+        }
+        
+        .event-date .month {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+        
+        .service-card {
+            background: linear-gradient(135deg, #fff, #f9fafb);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            text-align: center;
+            border: 1px solid #e5e7eb;
+            transition: var(--transition);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-200);
+        }
+        
+        .service-card i {
+            font-size: 2rem;
+            color: var(--primary-600);
+            margin-bottom: 1rem;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .gallery-item {
+            position: relative;
+            height: 200px;
+            border-radius: 1rem;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+            display: flex;
+            align-items: flex-end;
+            padding: 1rem;
+            color: white;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-md);
+            position: relative;
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            font-size: 4rem;
+            color: var(--primary-200);
+            font-family: serif;
+            opacity: 0.5;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-600), var(--secondary-600));
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .transport-timetable {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .transport-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem;
+            border-bottom: 1px dashed #e5e7eb;
+        }
+        
+        .transport-item:last-child {
+            border-bottom: none;
+        }
+        
+        .sport-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .sport-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-100);
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-600);
+        }
+        
+        .housing-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-sm);
+            border-left: 4px solid var(--primary-600);
+        }
+        
+        .stats-banner {
+            background: linear-gradient(135deg, var(--primary-600), var(--secondary-600));
+            color: white;
+            padding: 3rem 0;
+            margin: 2rem 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">B</div>
+                <span class="logo-text"><span class="text-primary">UNIVERSITÉ</span> <span class="text-secondary">BAZO</span></span>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="formations.html">Formations</a></li>
+                <li><a href="admissions.html">Admissions</a></li>
+                <li><a href="vie-etudiante.html" class="active">Vie Étudiante</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Vie <span class="text-secondary">Étudiante</span></h1>
+            <p>Une expérience universitaire complète et épanouissante</p>
+        </div>
+    </section>
+
+    <!-- Stats Banner -->
+    <section class="stats-banner">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 2rem;">
+                <div class="stat-item">
+                    <div class="stat-number">10</div>
+                    <div>Clubs étudiants</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">10+</div>
+                    <div>Conférences par an</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">3</div>
+                    <div>Campus</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">5000+</div>
+                    <div>Étudiants</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nos Campus -->
+    <section class="container" style="padding: 3rem 0;">
+        <h2 class="section-title text-center">Nos <span class="text-secondary">Campus</span></h2>
+        <p class="section-subtitle">Trois campus modernes à Bamako pour votre formation</p>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem;">
+            <!-- Campus Zrny -->
+            <div class="campus-card">
+                <div class="campus-image" style="background-image: url('https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80')">
+                    <div class="campus-overlay"></div>
+                    <div class="campus-name">Campus Zrny</div>
+                </div>
+                <div style="padding: 1.5rem;">
+                    <p><i class="fas fa-map-marker-alt text-primary"></i> Près du Stade 26 Mars</p>
+                    <p><i class="fas fa-phone text-primary"></i> 77 77 76 73</p>
+                    <p><i class="fas fa-building text-primary"></i> Facultés : Santé, Économie</p>
+                </div>
+            </div>
+            
+            <!-- Campus Badialan -->
+            <div class="campus-card">
+                <div class="campus-image" style="background-image: url('https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&auto=format&fit=crop&w=2086&q=80')">
+                    <div class="campus-overlay"></div>
+                    <div class="campus-name">Campus Badialan</div>
+                </div>
+                <div style="padding: 1.5rem;">
+                    <p><i class="fas fa-map-marker-alt text-primary"></i> Badialan III, près du Pont Richard</p>
+                    <p><i class="fas fa-phone text-primary"></i> 72 71 88 88</p>
+                    <p><i class="fas fa-building text-primary"></i> Facultés : Droit, Sciences politiques</p>
+                </div>
+            </div>
+            
+            <!-- Campus Sotuba -->
+            <div class="campus-card">
+                <div class="campus-image" style="background-image: url('https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80')">
+                    <div class="campus-overlay"></div>
+                    <div class="campus-name">Campus Sotuba</div>
+                </div>
+                <div style="padding: 1.5rem;">
+                    <p><i class="fas fa-map-marker-alt text-primary"></i> Sotuba ACI, route du 3ème Pont</p>
+                    <p><i class="fas fa-phone text-primary"></i> 79 30 30 33</p>
+                    <p><i class="fas fa-building text-primary"></i> Facultés : Environnement, Techniques</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Visite virtuelle -->
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="#" class="btn btn-primary">
+                <i class="fas fa-video"></i> Visite virtuelle des campus
+            </a>
+        </div>
+    </section>
+
+    <!-- Galerie photos -->
+    <section style="background: #f9fafb; padding: 5rem 0;">
+        <div class="container">
+            <h2 class="section-title text-center">Galerie <span class="text-secondary">photos</span></h2>
+            <p class="section-subtitle">Découvrez la vie sur nos campus en images</p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80" alt="Bibliothèque">
+                    <div class="gallery-overlay">
+                        <span>Bibliothèque universitaire</span>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80" alt="Salle de cours">
+                    <div class="gallery-overlay">
+                        <span>Salles de cours modernes</span>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80" alt="Laboratoire">
+                    <div class="gallery-overlay">
+                        <span>Laboratoires équipés</span>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80" alt="Étudiants">
+                    <div class="gallery-overlay">
+                        <span>Vie de campus</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clubs Estudiantins -->
+    <section class="container" style="padding: 5rem 0;">
+        <h2 class="section-title text-center">Clubs <span class="text-secondary">Estudiantins</span></h2>
+        <p class="section-subtitle">10 clubs pour vous épanouir et développer vos compétences</p>
+        
+        <div class="club-grid">
+            <div class="club-card">
+                <div class="club-icon"><i class="fas fa-microphone-alt"></i></div>
+                <h3>Club de Débat</h3>
+                <p>Développez votre art oratoire et votre esprit critique</p>
+                <span class="badge badge-primary">Réunions chaque mercredi</span>
+            </div>
+            <div class="club-card">
+                <div class="club-icon"><i class="fas fa-laptop-code"></i></div>
+                <h3>Club Informatique</h3>
+                <p>Programmation, hacking éthique, robotique</p>
+                <span class="badge badge-primary">Hackathons mensuels</span>
+            </div>
+            <div class="club-card">
+                <div class="club-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                <h3>Club Humanitaire</h3>
+                <p>Actions solidaires, collectes, bénévolat</p>
+                <span class="badge badge-primary">4 actions par an</span>
+            </div>
+            <div class="club-card">
+                <div class="club-icon"><i class="fas fa-futbol"></i></div>
+                <h3>Club Sportif</h3>
+                <p>Football, basketball, handball, athlétisme</p>
+                <span class="badge badge-primary">Tournois inter-universités</span>
+            </div>
+            <div class="club-card">
+                <div class="club-icon"><i class="fas fa-music"></i></div>
+                <h3>Club Culturel</h3>
+                <p>Musique, théâtre, danse, arts plastiques</p>
+                <span class="badge badge-primary">Festival annuel</span>
+            </div>
+            <div class="club-card">
+                <div class="club-icon"><i class="fas fa-leaf"></i></div>
+                <h3>Club Environnement</h3>
+                <p>Protection de l'environnement, jardinage</p>
+                <span class="badge badge-primary">Projets verts</span>
+            </div>
+            <div class="club-card">
+                <div class="club-icon"><i class="fas fa-newspaper"></i></div>
+                <h3>Club Journal</h3>
+                <p>Journal de l'université, média étudiant</p>
+                <span class="badge badge-primary">Publication mensuelle</span>
+            </div>
+            <div class="club-card">
+                <div class="club-icon"><i class="fas fa-briefcase"></i></div>
+                <h3>Club Entrepreneuriat</h3>
+                <p>Création d'entreprise, innovation</p>
+                <span class="badge badge-primary">Concours de pitch</span>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="#" class="btn btn-secondary">Rejoindre un club</a>
+        </div>
+    </section>
+
+    <!-- Installations sportives -->
+    <section style="background: #f9fafb; padding: 5rem 0;">
+        <div class="container">
+            <h2 class="section-title text-center">Installations <span class="text-secondary">sportives</span></h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <div>
+                    <div class="sport-item">
+                        <div class="sport-icon"><i class="fas fa-futbol"></i></div>
+                        <div>
+                            <strong>Terrain de football</strong>
+                            <p>Gazon synthétique, éclairage</p>
+                        </div>
+                    </div>
+                    <div class="sport-item">
+                        <div class="sport-icon"><i class="fas fa-basketball-ball"></i></div>
+                        <div>
+                            <strong>Terrain de basketball</strong>
+                            <p>2 terrains extérieurs</p>
+                        </div>
+                    </div>
+                    <div class="sport-item">
+                        <div class="sport-icon"><i class="fas fa-table-tennis"></i></div>
+                        <div>
+                            <strong>Tennis de table</strong>
+                            <p>4 tables en salle</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="sport-item">
+                        <div class="sport-icon"><i class="fas fa-dumbbell"></i></div>
+                        <div>
+                            <strong>Salle de musculation</strong>
+                            <p>Équipements modernes</p>
+                        </div>
+                    </div>
+                    <div class="sport-item">
+                        <div class="sport-icon"><i class="fas fa-running"></i></div>
+                        <div>
+                            <strong>Piste d'athlétisme</strong>
+                            <p>200m, 4 couloirs</p>
+                        </div>
+                    </div>
+                    <div class="sport-item">
+                        <div class="sport-icon"><i class="fas fa-swimmer"></i></div>
+                        <div>
+                            <strong>Piscine</strong>
+                            <p>Campus Sotuba</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Logement et restauration -->
+    <section class="container" style="padding: 5rem 0;">
+        <h2 class="section-title text-center">Logement & <span class="text-secondary">Restauration</span></h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem;">
+            <div class="housing-card">
+                <i class="fas fa-home" style="font-size: 2rem; color: var(--primary-600); margin-bottom: 1rem;"></i>
+                <h3>Cité universitaire</h3>
+                <p>Chambres individuelles et doubles disponibles à proximité des campus</p>
+                <ul style="list-style: none; margin-top: 1rem;">
+                    <li><i class="fas fa-check text-primary"></i> 150 places</li>
+                    <li><i class="fas fa-check text-primary"></i> Eau courante 24/7</li>
+                    <li><i class="fas fa-check text-primary"></i> Sécurité 24h/24</li>
+                </ul>
+            </div>
+            
+            <div class="housing-card">
+                <i class="fas fa-utensils" style="font-size: 2rem; color: var(--primary-600); margin-bottom: 1rem;"></i>
+                <h3>Restaurant universitaire</h3>
+                <p>Repas complets à tarif étudiant</p>
+                <ul style="list-style: none; margin-top: 1rem;">
+                    <li><i class="fas fa-check text-primary"></i> Petit-déjeuner : 500 FCFA</li>
+                    <li><i class="fas fa-check text-primary"></i> Déjeuner : 1000 FCFA</li>
+                    <li><i class="fas fa-check text-primary"></i> Dîner : 1000 FCFA</li>
+                </ul>
+            </div>
+            
+            <div class="housing-card">
+                <i class="fas fa-hand-holding-heart" style="font-size: 2rem; color: var(--primary-600); margin-bottom: 1rem;"></i>
+                <h3>Aide au logement</h3>
+                <p>Accompagnement pour trouver un logement près des campus</p>
+                <ul style="list-style: none; margin-top: 1rem;">
+                    <li><i class="fas fa-check text-primary"></i> Liste de logements</li>
+                    <li><i class="fas fa-check text-primary"></i> Aide administrative</li>
+                    <li><i class="fas fa-check text-primary"></i> Colocation étudiante</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transports -->
+    <section style="background: linear-gradient(135deg, var(--primary-50), var(--secondary-50)); padding: 5rem 0;">
+        <div class="container">
+            <h2 class="section-title text-center">Navettes <span class="text-secondary">inter-campus</span></h2>
+            
+            <div class="transport-timetable">
+                <h3 style="margin-bottom: 1rem;">Horaires des navettes</h3>
+                <div class="transport-item">
+                    <span><i class="fas fa-bus text-primary"></i> Campus Zrny → Badialan</span>
+                    <span>7h30, 12h30, 17h30</span>
+                </div>
+                <div class="transport-item">
+                    <span><i class="fas fa-bus text-primary"></i> Campus Badialan → Sotuba</span>
+                    <span>8h00, 13h00, 18h00</span>
+                </div>
+                <div class="transport-item">
+                    <span><i class="fas fa-bus text-primary"></i> Campus Sotuba → Zrny</span>
+                    <span>8h30, 13h30, 18h30</span>
+                </div>
+            </div>
+            
+            <p style="text-align: center; margin-top: 1rem;"><i class="fas fa-info-circle text-primary"></i> Navettes gratuites pour les étudiants de l'Université Bazo</p>
+        </div>
+    </section>
+
+    <!-- Événements -->
+    <section class="container" style="padding: 5rem 0;">
+        <h2 class="section-title text-center">Événements <span class="text-secondary">à venir</span></h2>
+        
+        <div style="max-width: 800px; margin: 3rem auto;">
+            <div class="event-card">
+                <div class="event-date">
+                    <div class="day">15</div>
+                    <div class="month">MARS</div>
+                </div>
+                <div>
+                    <h3>Journée Portes Ouvertes</h3>
+                    <p>Venez découvrir nos campus, rencontrer nos enseignants et échanger avec les étudiants</p>
+                </div>
+            </div>
+            
+            <div class="event-card">
+                <div class="event-date">
+                    <div class="day">20</div>
+                    <div class="month">MARS</div>
+                </div>
+                <div>
+                    <h3>Conférence sur la Santé</h3>
+                    <p>Les défis de la santé en Afrique - Par le Dr. Koné, spécialiste en santé publique</p>
+                </div>
+            </div>
+            
+            <div class="event-card">
+                <div class="event-date">
+                    <div class="day">05</div>
+                    <div class="month">AVR</div>
+                </div>
+                <div>
+                    <h3>Forum des Métiers</h3>
+                    <p>Rencontrez nos partenaires et entreprises - 20 entreprises présentes</p>
+                </div>
+            </div>
+            
+            <div class="event-card">
+                <div class="event-date">
+                    <div class="day">10</div>
+                    <div class="month">MAI</div>
+                </div>
+                <div>
+                    <h3>Voyage d'étude national</h3>
+                    <p>Découverte des entreprises maliennes à Sikasso et Mopti</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Témoignages -->
+    <section style="background: #f9fafb; padding: 5rem 0;">
+        <div class="container">
+            <h2 class="section-title text-center">Témoignages <span class="text-secondary">étudiants</span></h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem;">
+                <div class="testimonial-card">
+                    <p>"L'Université Bazo m'a permis de m'épanouir pleinement. Entre les cours de qualité et les activités du club de débat, j'ai développé des compétences essentielles pour ma carrière."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">A</div>
+                        <div>
+                            <strong>Aminata Diallo</strong>
+                            <p>Master 2 Santé Publique</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p>"Grâce au club entrepreneuriat, j'ai pu lancer ma startup pendant mes études. L'université nous accompagne vraiment dans nos projets."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">M</div>
+                        <div>
+                            <strong>Moussa Traoré</strong>
+                            <p>Licence 3 Gestion</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p>"Les infrastructures sportives sont excellentes. Je fais partie de l'équipe de basketball et nous participons à des tournois inter-universités."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">F</div>
+                        <div>
+                            <strong>Fatoumata Keïta</strong>
+                            <p>DUT 2 Informatique</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services aux étudiants -->
+    <section class="container" style="padding: 5rem 0;">
+        <h2 class="section-title text-center">Services <span class="text-secondary">aux étudiants</span></h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 3rem;">
+            <div class="service-card">
+                <i class="fas fa-book-open"></i>
+                <h3>Bibliothèque</h3>
+                <p>Plus de 5000 ouvrages disponibles, salles de lecture, ordinateurs</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-wifi"></i>
+                <h3>Wi-Fi gratuit</h3>
+                <p>Connexion haut débit sur tous les campus, 24h/24</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-utensils"></i>
+                <h3>Restaurant universitaire</h3>
+                <p>Repas complets à tarif étudiant, menu varié</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-bus"></i>
+                <h3>Navettes gratuites</h3>
+                <p>Transport entre les campus aux heures de pointe</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-stethoscope"></i>
+                <h3>Infirmerie</h3>
+                <p>Soins de base et orientation médicale</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-chart-line"></i>
+                <h3>Orientation</h3>
+                <p>Conseillers disponibles pour votre projet professionnel</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <h3>Université Bazo</h3>
+                    <p>Depuis 2008, nous formons l'élite malienne dans 4 facultés d'excellence. La culture de la performance est notre devise.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="formations.html">Formations</a></li>
+                        <li><a href="admissions.html">Admissions</a></li>
+                        <li><a href="vie-etudiante.html">Vie étudiante</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Nos Campus</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Bazo Zrny</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Bazo Badialan III</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Bazo Sotuba ACI</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 77 77 76 73</li>
+                        <li><i class="fas fa-phone"></i> 66 03 65 90</li>
+                        <li><i class="fas fa-envelope"></i> contact@universitebazo.ml</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Université Bazo. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,541 @@
+/* Importer le CSS global d'abord */
+@import url('index.css');
+
+/* Styles spécifiques à la page admissions */
+
+/* Page Header */
+.page-header {
+    background: linear-gradient(135deg, var(--primary-600), var(--secondary-600));
+    color: white;
+    padding: 160px 0 80px;
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.page-header p {
+    font-size: 1.25rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Stats rapides */
+.stats-rapid-container {
+    margin-top: 30px;
+    margin-bottom: 2rem;
+}
+
+.stats-rapid-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    background: white;
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: var(--shadow-lg);
+}
+
+.stat-rapid-item {
+    text-align: center;
+}
+
+.stat-rapid-number {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.stat-rapid-number.primary {
+    color: var(--primary-600);
+}
+
+.stat-rapid-number.secondary {
+    color: var(--secondary-600);
+}
+
+/* Processus d'admission */
+.process-section {
+    padding: 5rem 0;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin: 3rem 0;
+}
+
+.step-card {
+    text-align: center;
+    padding: 2rem;
+    background: white;
+    border-radius: 1rem;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+}
+
+.step-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-xl);
+}
+
+.step-number {
+    width: 50px;
+    height: 50px;
+    background: var(--primary-600);
+    color: white;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0 auto 1rem;
+}
+
+/* Conditions d'admission */
+.conditions-section {
+    background: #f9fafb;
+    padding: 5rem 0;
+}
+
+.conditions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.condition-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    box-shadow: var(--shadow-sm);
+    border-left: 4px solid var(--primary-600);
+}
+
+.condition-card h4 {
+    margin-bottom: 1rem;
+    color: var(--primary-600);
+}
+
+.condition-card ul {
+    list-style: none;
+}
+
+.condition-card li {
+    margin-bottom: 0.5rem;
+}
+
+/* Informations importantes */
+.info-section {
+    padding: 3rem 0;
+}
+
+.info-important {
+    background: linear-gradient(135deg, var(--primary-50), var(--secondary-50));
+    border-left: 4px solid var(--primary-600);
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.info-important h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.info-important ul {
+    list-style: none;
+    display: grid;
+    gap: 0.75rem;
+}
+
+.info-important li i {
+    margin-right: 0.5rem;
+}
+
+.reduction-badge {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: 9999px;
+    display: inline-block;
+    font-weight: 600;
+    margin: 1rem 0;
+}
+
+/* Calendrier des paiements */
+.calendar-section {
+    padding: 2rem 0;
+}
+
+.calendar-card {
+    background: linear-gradient(135deg, var(--primary-600), var(--secondary-600));
+    color: white;
+    padding: 2rem;
+    border-radius: 1rem;
+    margin: 2rem 0;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.calendar-col h3 {
+    color: white;
+    margin-bottom: 1.5rem;
+}
+
+.deadline-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(255,255,255,0.1);
+    border-radius: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.deadline-date {
+    font-size: 1.25rem;
+    font-weight: 700;
+    min-width: 100px;
+}
+
+/* Tableaux des tarifs */
+.tarifs-section {
+    padding: 3rem 0;
+}
+
+.tarifs-subtitle {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #6b7280;
+}
+
+.tarif-category {
+    margin-bottom: 2rem;
+}
+
+.tarif-category h3 {
+    color: var(--primary-600);
+    margin-bottom: 1rem;
+}
+
+.tarif-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2rem 0;
+    background: white;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.tarif-table th {
+    background: var(--primary-600);
+    color: white;
+    padding: 1rem;
+    text-align: left;
+}
+
+.tarif-table td {
+    padding: 1rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.tarif-table tr:last-child td {
+    border-bottom: none;
+}
+
+.tarif-table tr:hover {
+    background: #f9fafb;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.badge-primary {
+    background: var(--primary-100);
+    color: var(--primary-800);
+}
+
+.badge-secondary {
+    background: var(--secondary-100);
+    color: var(--secondary-800);
+}
+
+.tarif-note {
+    background: #f0f9ff;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    margin-top: 2rem;
+}
+
+/* Documents */
+.documents-section {
+    background: linear-gradient(135deg, var(--primary-50), var(--secondary-50));
+    padding: 5rem 0;
+}
+
+.documents-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.documents-col h3 {
+    margin-bottom: 1rem;
+}
+
+.documents-col h3:first-child {
+    color: var(--primary-600);
+}
+
+.documents-col h3:last-child {
+    color: var(--secondary-600);
+}
+
+.document-list {
+    list-style: none;
+    padding: 0;
+}
+
+.document-list li {
+    padding: 1rem;
+    background: #f9fafb;
+    margin-bottom: 0.5rem;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: var(--transition);
+}
+
+.document-list li:hover {
+    background: white;
+    box-shadow: var(--shadow-sm);
+    transform: translateX(5px);
+}
+
+.document-list i {
+    color: var(--primary-600);
+    font-size: 1.25rem;
+    width: 30px;
+    text-align: center;
+}
+
+.download-box {
+    text-align: center;
+    margin-top: 3rem;
+    padding: 2rem;
+    background: white;
+    border-radius: 1rem;
+}
+
+.download-icon {
+    font-size: 2rem;
+    color: var(--primary-600);
+    margin-bottom: 1rem;
+}
+
+/* Aide financière */
+.aide-section {
+    padding: 5rem 0;
+}
+
+.aide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.aide-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 1rem;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+}
+
+.aide-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-xl);
+}
+
+.aide-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, var(--primary-100), var(--secondary-100));
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-size: 2rem;
+    color: var(--primary-600);
+}
+
+.aide-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-600);
+    margin: 1rem 0;
+}
+
+.aide-badge {
+    margin-top: 1rem;
+    font-weight: 600;
+}
+
+.aide-italic {
+    margin-top: 1rem;
+    font-style: italic;
+}
+
+/* FAQ */
+.faq-section {
+    background: #f9fafb;
+    padding: 5rem 0;
+}
+
+.faq-container {
+    max-width: 800px;
+    margin: 3rem auto;
+}
+
+.faq-item {
+    background: white;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.faq-question {
+    padding: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    background: white;
+    transition: var(--transition);
+}
+
+.faq-question:hover {
+    background: #f9fafb;
+}
+
+.faq-question i {
+    transition: transform 0.3s;
+}
+
+.faq-question.active i {
+    transform: rotate(180deg);
+}
+
+.faq-answer {
+    padding: 0 1.5rem;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+    background: #f9fafb;
+}
+
+.faq-answer.show {
+    padding: 0 1.5rem 1.5rem;
+    max-height: 500px;
+}
+
+/* Contact admission */
+.contact-admission {
+    padding: 5rem 0;
+    text-align: center;
+}
+
+.contact-admission h2 {
+    margin-bottom: 1rem;
+}
+
+.contact-admission p {
+    margin: 2rem 0;
+    font-size: 1.2rem;
+}
+
+.contact-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--primary-600);
+    color: var(--primary-600);
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-outline:hover {
+    background: var(--primary-600);
+    color: white;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .page-header h1 {
+        font-size: 2.5rem;
+    }
+    
+    .calendar-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .contact-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .contact-buttons a {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-rapid-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .tarif-table {
+        font-size: 0.875rem;
+    }
+    
+    .tarif-table th,
+    .tarif-table td {
+        padding: 0.75rem 0.5rem;
+    }
+}

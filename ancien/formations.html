@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formations - Université Bazo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Styles spécifiques à la page formations */
+        .faculty-tab {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin: 3rem 0;
+        }
+        
+        .tab-btn {
+            padding: 1rem 2rem;
+            border: none;
+            background: white;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+            border: 2px solid transparent;
+        }
+        
+        .tab-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .tab-btn.active {
+            background: var(--primary-600);
+            color: white;
+            border-color: var(--primary-700);
+        }
+        
+        .faculty-section {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .faculty-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .diplome-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .diplome-card {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            border: 1px solid #e5e7eb;
+        }
+        
+        .diplome-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .diplome-header {
+            background: linear-gradient(135deg, var(--primary-600), var(--secondary-600));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .diplome-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .diplome-body {
+            padding: 1.5rem;
+        }
+        
+        .diplome-body ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .diplome-body li {
+            padding: 0.75rem 0;
+            border-bottom: 1px dashed #e5e7eb;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .diplome-body li:last-child {
+            border-bottom: none;
+        }
+        
+        .diplome-body li i {
+            color: var(--primary-600);
+            font-size: 0.875rem;
+        }
+        
+        .certif-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--primary-100);
+            color: var(--primary-800);
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, var(--primary-50), var(--secondary-50));
+            padding: 2rem;
+            border-radius: 1rem;
+            margin: 3rem 0;
+            border-left: 4px solid var(--primary-600);
+        }
+        
+        .stats-mini {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+        
+        .stat-mini-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .stat-mini-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-600);
+            margin-bottom: 0.5rem;
+        }
+        
+        .comparison-table {
+            overflow-x: auto;
+            margin: 2rem 0;
+        }
+        
+        .comparison-table table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .comparison-table th {
+            background: var(--primary-600);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+        
+        .comparison-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .comparison-table tr:hover {
+            background: #f9fafb;
+        }
+        
+        .duration-badge {
+            background: var(--primary-100);
+            color: var(--primary-800);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">B</div>
+                <span class="logo-text"><span class="text-primary">UNIVERSITÉ</span> <span class="text-secondary">BAZO</span></span>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="formations.html" class="active">Formations</a></li>
+                <li><a href="admissions.html">Admissions</a></li>
+                <li><a href="vie-etudiante.html">Vie Étudiante</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header" style="background: linear-gradient(135deg, var(--primary-600), var(--secondary-600)); color: white; padding: 160px 0 80px; text-align: center;">
+        <div class="container">
+            <h1 style="font-size: 3rem; margin-bottom: 1rem;">Nos <span style="color: #ffd700;">Formations</span></h1>
+            <p style="font-size: 1.25rem; max-width: 600px; margin: 0 auto;">Des programmes d'excellence pour former les leaders de demain</p>
+        </div>
+    </section>
+
+    <!-- Stats mini section -->
+    <section class="container" style="margin-top: -50px;">
+        <div class="stats-mini" style="background: white; padding: 2rem; border-radius: 1rem; box-shadow: var(--shadow-lg);">
+            <div class="stat-mini-item">
+                <div class="stat-mini-number">50+</div>
+                <div>Filières disponibles</div>
+            </div>
+            <div class="stat-mini-item">
+                <div class="stat-mini-number">4</div>
+                <div>Facultés</div>
+            </div>
+            <div class="stat-mini-item">
+                <div class="stat-mini-number">15+</div>
+                <div>Formations certifiantes</div>
+            </div>
+            <div class="stat-mini-item">
+                <div class="stat-mini-number">95%</div>
+                <div>Taux d'insertion</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation par faculté -->
+    <section class="container" style="padding: 3rem 0;">
+        <div class="faculty-tab">
+            <button class="tab-btn active" onclick="showFaculty('sante')">Sciences de la Santé</button>
+            <button class="tab-btn" onclick="showFaculty('economie')">Économie & Gestion</button>
+            <button class="tab-btn" onclick="showFaculty('juridique')">Juridique & Politique</button>
+            <button class="tab-btn" onclick="showFaculty('environnement')">Environnement & Technique</button>
+        </div>
+    </section>
+
+    <!-- Faculté des Sciences de la Santé -->
+    <section id="sante" class="faculty-section active">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2 class="section-title">Faculté des <span class="text-secondary">Sciences de la Santé</span></h2>
+                <p class="section-subtitle">Former les professionnels de santé compétents et humains</p>
+            </div>
+            
+            <div class="info-box">
+                <i class="fas fa-info-circle" style="font-size: 2rem; color: var(--primary-600); margin-bottom: 1rem; display: block;"></i>
+                <p style="font-size: 1.1rem; line-height: 1.8;">La faculté des sciences de la santé dispose de laboratoires spécialisés équipés de matériels de dernières générations et d'un programme d'accompagnement en renforcement de capacités.</p>
+            </div>
+            
+            <div class="diplome-grid">
+                <!-- DUT Santé -->
+                <div class="diplome-card">
+                    <div class="diplome-header">
+                        <h3>DUT</h3>
+                        <p>Diplôme Universitaire de Technologie</p>
+                    </div>
+                    <div class="diplome-body">
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Assistance Technique en Pharmacie</li>
+                            <li><i class="fas fa-check-circle"></i> Délégation Médicale</li>
+                            <li><i class="fas fa-check-circle"></i> Secrétaire Médical / Médico-Social</li>
+                        </ul>
+                        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e5e7eb;">
+                            <span class="duration-badge"><i class="far fa-clock"></i> 2 ans</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Licence Santé -->
+                <div class="diplome-card">
+                    <div class="diplome-header">
+                        <h3>Licence</h3>
+                        <p>Formation fondamentale</p>
+                    </div>
+                    <div class="diplome-body">
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Infirmier Diplômé d'État (IDE)</li>
+                            <li><i class="fas fa-check-circle"></i> Biologie Médicale</li>
+                            <li><i class="fas fa-check-circle"></i> Sage-Femme (SF)</li>
+                            <li><i class="fas fa-check-circle"></i> Santé Humanitaire</li>
+                            <li><i class="fas fa-check-circle"></i> Nutrition Humaine</li>
+                        </ul>
+                        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e5e7eb;">
+                            <span class="duration-badge"><i class="far fa-clock"></i> 3 ans</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Master Santé -->
+                <div class="diplome-card">
+                    <div class="diplome-header">
+                        <h3>Master</h3>
+                        <p>Spécialisation approfondie</p>
+                    </div>
+                    <div class="diplome-body">
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Anesthésie Réanimation</li>
+                            <li><i class="fas fa-check-circle"></i> Kinésithérapie</li>
+                            <li><i class="fas fa-check-circle"></i> Odontostomatologie</li>
+                            <li><i class="fas fa-check-circle"></i> Ophtalmologie</li>
+                            <li><i class="fas fa-check-circle"></i> Santé Publique / Épidémiologie</li>
+                            <li><i class="fas fa-check-circle"></i> Microbiologie / Parasitologie</li>
+                            <li><i class="fas fa-check-circle"></i> Imagerie Médicale</li>
+                            <li><i class="fas fa-check-circle"></i> Économie et Gestion de la Santé</li>
+                        </ul>
+                        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e5e7eb;">
+                            <span class="duration-badge"><i class="far fa-clock"></i> 2 ans</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculté des Sciences Économiques et de Gestion -->
+    <section id="economie" class="faculty-section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2 class="section-title">Faculté des <span class="text-secondary">Sciences Économiques et de Gestion</span></h2>
+                <p class="section-subtitle">Développer le grand potentiel humain</p>
+            </div>
+            
+            <div class="info-box">
+                <i class="fas fa-lightbulb" style="font-size: 2rem; color: var(--primary-600); margin-bottom: 1rem; display: block;"></i>
+                <p style="font-size: 1.1rem; line-height: 1.8;">Notre projet académique s'appuie sur le développement personnel de l'individu avec des modules de découverte de soi, de confiance en soi et de persuasion.</p>
+            </div>
+            
+            <div class="diplome-grid">
+                <!-- DUT/Technologie -->
+                <div class="diplome-card">
+                    <div class="diplome-header">
+                        <h3>DUT & BT</h3>
+                        <p>Formations technologiques</p>
+                    </div>
+                    <div class="diplome-body">
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> DUT Assistance de Direction</li>
+                            <li><i class="fas fa-check-circle"></i> BT Douane / Transit</li>
+                            <li><i class="fas fa-check-circle"></i> Licence Informatique de Gestion</li>
+                        </ul>
+                        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e5e7eb;">
+                            <span class="duration-badge"><i class="far fa-clock"></i> 2-3 ans</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Licence Éco-Gestion -->
+                <div class="diplome-card">
+                    <div class="diplome-header">
+                        <h3>Licence</h3>
+                        <p>Management et Commerce</p>
+                    </div>
+                    <div class="diplome-body">
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Gestion Comptable et Financière</li>
+                            <li><i class="fas fa-check-circle"></i> Gestion des Ressources Humaines</li>
+                            <li><i class="fas fa-check-circle"></i> Marketing-Communication</li>
+                            <li><i class="fas fa-check-circle"></i> Commerce International</li>
+                            <li><i class="fas fa-check-circle"></i> Banque et Assurance</li>
+                            <li><i class="fas fa-check-circle"></i> Finance Islamique</li>
+                            <li><i class="fas fa-check-circle"></i> Entrepreneuriat et Innovation</li>
+                            <li><i class="fas fa-check-circle"></i> Gestion Logistique et Transport</li>
+                            <li><i class="fas fa-check-circle"></i> Hôtellerie et Tourisme</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Master Éco-Gestion -->
+                <div class="diplome-card">
+                    <div class="diplome-header">
+                        <h3>Master</h3>
+                        <p>Expertise et Management</p>
+                    </div>
+                    <div class="diplome-body">
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Comptabilité, Audit et Contrôle de Gestion</li>
+                            <li><i class="fas fa-check-circle"></i> Marketing-Communication</li>
+                            <li><i class="fas fa-check-circle"></i> Gestion des Ressources Humaines</li>
+                            <li><i class="fas fa-check-circle"></i> Commerce International</li>
+                            <li><i class="fas fa-check-circle"></i> Économie de la Santé</li>
+                            <li><i class="fas fa-check-circle"></i> Gestion des PME-PMI et Entrepreneuriat</li>
+                            <li><i class="fas fa-check-circle"></i> Suivi et Évaluation de Projets</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculté des Sciences Juridiques et Politiques -->
+    <section id="juridique" class="faculty-section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2 class="section-title">Faculté des <span class="text-secondary">Sciences Juridiques et Politiques</span></h2>
+                <p class="section-subtitle">Former aux métiers du droit et de la diplomatie</p>
+            </div>
+            
+            <div class="diplome-grid">
+                <!-- Licence Droit -->
+                <div class="diplome-card">
+                    <div class="diplome-header">
+                        <h3>Licence</h3>
+                        <p>Droit et Science Politique</p>
+                    </div>
+                    <div class="diplome-body">
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Droit Privé</li>
+                            <li><i class="fas fa-check-circle"></i> Droit Public</li>
+                            <li><i class="fas fa-check-circle"></i> Sciences Politiques</li>
+                            <li><i class="fas fa-check-circle"></i> Relations Internationales et Diplomatie</li>
+                            <li><i class="fas fa-check-circle"></i> Action Humanitaire</li>
+                            <li><i class="fas fa-check-circle"></i> Sécurité Humaine</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Master Droit -->
+                <div class="diplome-card">
+                    <div class="diplome-header">
+                        <h3>Master</h3>
+                        <p>Spécialisation juridique</p>
+                    </div>
+                    <div class="diplome-body">
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Droit des Affaires</li>
+                            <li><i class="fas fa-check-circle"></i> Sécurité Humaine</li>
+                            <li><i class="fas fa-check-circle"></i> Médiation et Gestion des Conflits</li>
+                            <li><i class="fas fa-check-circle"></i> Journalisme et Communication</li>
+                            <li><i class="fas fa-check-circle"></i> Droit et Action Humanitaire</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculté des Sciences Environnementales et Techniques -->
+    <section id="environnement" class="faculty-section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <h2 class="section-title">Faculté des <span class="text-secondary">Sciences Environnementales et Techniques</span></h2>
+                <p class="section-subtitle">Préparer aux métiers d'avenir</p>
+            </div>
+            
+            <div class="diplome-grid">
+                <!-- Licence Environnement -->
+                <div class="diplome-card">
+                    <div class="diplome-header">
+                        <h3>Licence</h3>
+                        <p>Environnement et Développement</p>
+                    </div>
+                    <div class="diplome-body">
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Énergies Renouvelables</li>
+                            <li><i class="fas fa-check-circle"></i> Développement Durable</li>
+                            <li><i class="fas fa-check-circle"></i> Protection de l'Environnement</li>
+                            <li><i class="fas fa-check-circle"></i> Eau Hygiène Assainissement</li>
+                            <li><i class="fas fa-check-circle"></i> Mines Pétrole et Géologie</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Licence Technique -->
+                <div class="diplome-card">
+                    <div class="diplome-header">
+                        <h3>Licence</h3>
+                        <p>Génie et Technologies</p>
+                    </div>
+                    <div class="diplome-body">
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Génie Informatique</li>
+                            <li><i class="fas fa-check-circle"></i> Génie Civil</li>
+                            <li><i class="fas fa-check-circle"></i> Génie Électrique</li>
+                            <li><i class="fas fa-check-circle"></i> Réseaux et Télécoms</li>
+                            <li><i class="fas fa-check-circle"></i> Publicité et Multimédia</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Master Technique -->
+                <div class="diplome-card">
+                    <div class="diplome-header">
+                        <h3>Master</h3>
+                        <p>Expertise technique</p>
+                    </div>
+                    <div class="diplome-body">
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> Protection de l'Environnement</li>
+                            <li><i class="fas fa-check-circle"></i> Énergies Renouvelables</li>
+                            <li><i class="fas fa-check-circle"></i> Génie Civil</li>
+                            <li><i class="fas fa-check-circle"></i> Génie Informatique</li>
+                            <li><i class="fas fa-check-circle"></i> Mines Pétrole et Géologie</li>
+                            <li><i class="fas fa-check-circle"></i> Hygiène Qualité Sécurité Environnement</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formations Certifiantes -->
+    <section style="background: #f9fafb; padding: 5rem 0; margin-top: 3rem;">
+        <div class="container">
+            <h2 class="section-title text-center">Formations <span class="text-secondary">Certifiantes</span></h2>
+            <p class="section-subtitle">Des formations courtes pour développer vos compétences</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 3rem;">
+                <div style="background: white; padding: 2rem; border-radius: 1rem; box-shadow: var(--shadow-md);">
+                    <i class="fas fa-users" style="font-size: 2rem; color: var(--primary-600); margin-bottom: 1rem;"></i>
+                    <h3>Management & Leadership</h3>
+                    <ul style="list-style: none; margin-top: 1rem;">
+                        <li style="padding: 0.5rem 0;">✓ Management des organisations</li>
+                        <li style="padding: 0.5rem 0;">✓ Gestion des RH</li>
+                        <li style="padding: 0.5rem 0;">✓ Leadership</li>
+                    </ul>
+                </div>
+                
+                <div style="background: white; padding: 2rem; border-radius: 1rem; box-shadow: var(--shadow-md);">
+                    <i class="fas fa-heartbeat" style="font-size: 2rem; color: var(--primary-600); margin-bottom: 1rem;"></i>
+                    <h3>Santé & Sécurité Sociale</h3>
+                    <ul style="list-style: none; margin-top: 1rem;">
+                        <li style="padding: 0.5rem 0;">✓ Santé au travail</li>
+                        <li style="padding: 0.5rem 0;">✓ Sécurité sociale</li>
+                        <li style="padding: 0.5rem 0;">✓ Protection sociale</li>
+                    </ul>
+                </div>
+                
+                <div style="background: white; padding: 2rem; border-radius: 1rem; box-shadow: var(--shadow-md);">
+                    <i class="fas fa-leaf" style="font-size: 2rem; color: var(--primary-600); margin-bottom: 1rem;"></i>
+                    <h3>Environnement & DD</h3>
+                    <ul style="list-style: none; margin-top: 1rem;">
+                        <li style="padding: 0.5rem 0;">✓ Développement durable</li>
+                        <li style="padding: 0.5rem 0;">✓ Gestion environnementale</li>
+                        <li style="padding: 0.5rem 0;">✓ Évaluation environnementale</li>
+                    </ul>
+                </div>
+                
+                <div style="background: white; padding: 2rem; border-radius: 1rem; box-shadow: var(--shadow-md);">
+                    <i class="fas fa-hand-holding-heart" style="font-size: 2rem; color: var(--primary-600); margin-bottom: 1rem;"></i>
+                    <h3>Actions Humanitaires</h3>
+                    <ul style="list-style: none; margin-top: 1rem;">
+                        <li style="padding: 0.5rem 0;">✓ Gestion de projets</li>
+                        <li style="padding: 0.5rem 0;">✓ Urgence humanitaire</li>
+                        <li style="padding: 0.5rem 0;">✓ Coordination</li>
+                    </ul>
+                </div>
+                
+                <div style="background: white; padding: 2rem; border-radius: 1rem; box-shadow: var(--shadow-md);">
+                    <i class="fas fa-calculator" style="font-size: 2rem; color: var(--primary-600); margin-bottom: 1rem;"></i>
+                    <h3>Finances Publiques</h3>
+                    <ul style="list-style: none; margin-top: 1rem;">
+                        <li style="padding: 0.5rem 0;">✓ Gestion budgétaire</li>
+                        <li style="padding: 0.5rem 0;">✓ Comptabilité publique</li>
+                        <li style="padding: 0.5rem 0;">✓ Contrôle financier</li>
+                    </ul>
+                </div>
+                
+                <div style="background: white; padding: 2rem; border-radius: 1rem; box-shadow: var(--shadow-md);">
+                    <i class="fas fa-file-contract" style="font-size: 2rem; color: var(--primary-600); margin-bottom: 1rem;"></i>
+                    <h3>Marchés Publics</h3>
+                    <ul style="list-style: none; margin-top: 1rem;">
+                        <li style="padding: 0.5rem 0;">✓ Passation des marchés</li>
+                        <li style="padding: 0.5rem 0;">✓ Gestion des contrats</li>
+                        <li style="padding: 0.5rem 0;">✓ Contentieux</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tableau comparatif des diplômes -->
+    <section class="container" style="padding: 5rem 0;">
+        <h2 class="section-title text-center">Comparatif des <span class="text-secondary">Diplômes</span></h2>
+        
+        <div class="comparison-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Diplôme</th>
+                        <th>Durée</th>
+                        <th>Niveau requis</th>
+                        <th>Débouchés</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>BT</strong> (Brevet de Technicien)</td>
+                        <td>2 ans</td>
+                        <td>BAC</td>
+                        <td>Technicien supérieur</td>
+                    </tr>
+                    <tr>
+                        <td><strong>DUT</strong> (Diplôme Universitaire de Technologie)</td>
+                        <td>2 ans</td>
+                        <td>BAC</td>
+                        <td>Assistant, technicien spécialisé</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Licence</strong></td>
+                        <td>3 ans</td>
+                        <td>BAC+2</td>
+                        <td>Cadre moyen, gestionnaire</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Master</strong></td>
+                        <td>2 ans</td>
+                        <td>Licence</td>
+                        <td>Cadre supérieur, expert</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <h3>Université Bazo</h3>
+                    <p>Depuis 2008, nous formons l'élite malienne dans 4 facultés d'excellence. La culture de la performance est notre devise.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="formations.html">Formations</a></li>
+                        <li><a href="admissions.html">Admissions</a></li>
+                        <li><a href="vie-etudiante.html">Vie étudiante</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Nos Campus</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Bazo Zrny</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Bazo Badialan III</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Bazo Sotuba ACI</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 77 77 76 73</li>
+                        <li><i class="fas fa-phone"></i> 66 03 65 90</li>
+                        <li><i class="fas fa-envelope"></i> contact@universitebazo.ml</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Bamako, Mali</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Université Bazo. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        function showFaculty(facultyId) {
+            // Cacher toutes les sections
+            document.querySelectorAll('.faculty-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Montrer la section sélectionnée
+            document.getElementById(facultyId).classList.add('active');
+            
+            // Mettre à jour les boutons actifs
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Ajouter la classe active au bouton cliqué
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
